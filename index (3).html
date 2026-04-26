@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan SMAN 6 GARUT</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"/>
+    <style>
+        body { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #2180c0 100%);
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .logo-sekolah {
+            height: 100px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+        .sekolah-title {
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .page-title {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Countdown Styles */
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .cd-item {
+            background: #2180c0;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 70px;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+        }
+        .cd-item span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .cd-item small {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* Form Controls */
+        .input-group-text {
+            background-color: #f8fafc;
+            border-right: none;
+            color: #64748b;
+            border-color: #cbd5e1;
+            min-width: 45px;
+            justify-content: center;
+        }
+        .form-control {
+            border-left: none;
+            padding-left: 0;
+            border-color: #cbd5e1;
+            font-size: 16px; /* Mencegah auto-zoom di iOS */
+            min-height: 50px; /* Area tap yang lebih besar untuk jari (touch target) */
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #2180c0;
+        }
+        .input-group:focus-within {
+            box-shadow: 0 0 0 0.25rem rgba(33, 128, 192, 0.15);
+            border-radius: 0.375rem;
+        }
+        .input-group:focus-within .input-group-text,
+        .input-group:focus-within .form-control,
+        .input-group:focus-within .btn-toggle-pass {
+            border-color: #2180c0;
+        }
+        .btn-toggle-pass {
+            background-color: transparent;
+            border: 1px solid #cbd5e1;
+            border-left: none;
+            color: #64748b;
+            border-radius: 0 0.375rem 0.375rem 0;
+            padding: 0 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-toggle-pass:hover {
+            color: #2180c0;
+        }
+        .btn-custom {
+            background-color: #FFB43D;
+            color: #1e293b;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 14px; /* Tinggi tombol ditingkatkan */
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(255, 180, 61, 0.3);
+        }
+        .btn-custom:hover {
+            background-color: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 180, 61, 0.4);
+        }
+
+        /* Responsive Adjustments untuk Layar Kecil (Mobile) */
+        @media (max-width: 576px) {
+            .glass-card {
+                padding: 2rem 1.25rem; /* Kurangi padding di mobile */
+            }
+            .logo-sekolah {
+                height: 85px; /* Logo sedikit lebih kecil */
+            }
+            .sekolah-title {
+                font-size: 1.3rem; 
+            }
+            body {
+                padding: 10px !important;
+                align-items: flex-start !important; /* Agar saat keyboard muncul, tetap bisa di-scroll ke atas */
+                padding-top: 4vh !important;
+            }
+        }
+
+        /* Result Area Enhancements */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin: 10px 0;
+            border: 3px solid;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .status-lulus {
+            color: #15803d; background-color: #f0fdf4; border-color: #15803d;
+        }
+        .status-belum {
+            color: #b91c1c; background-color: #fef2f2; border-color: #b91c1c;
+        }
+        
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            height: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .info-card.primary-card {
+            background: #f0f9ff;
+            border-color: #bae6fd;
+        }
+        .info-card.primary-card::before {
+            background: #0ea5e9;
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+        .info-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .info-label i {
+            margin-right: 6px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        .info-value {
+            font-size: 1.15rem;
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.3;
+            word-wrap: break-word; /* Mencegah nama panjang merusak layout */
+        }
+        .info-card.primary-card .info-value {
+            font-size: 1.3rem; /* Sedikit lebih besar untuk nama */
+            color: #0369a1;
+        }
+        .status-container {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin-top: 20px;
+            border: 2px dashed #cbd5e1;
+            position: relative;
+        }
+        
+        .foto-siswa {
+            width: 140px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            border: 4px solid #fff;
+            margin-bottom: 25px;
+        }
+
+        #section-countdown, #section-login, #section-result {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .keterangan-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #475569;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        .btn-logout {
+            border: 2px solid #e2e8f0;
+            color: #64748b;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center p-3">
+
+    <div class="main-container">
+        
+        <div class="text-center mb-4">
+            <img src="https://pbs.twimg.com/profile_images/2217890527/LOGO_DUTA_BARU.jpg" alt="Logo SMAN 6 Garut" class="logo-sekolah" style="border-radius: 50%;">
+            <h1 class="sekolah-title">SMAN 6 GARUT</h1>
+            <div class="page-title" id="pageTitle">PENGUMUMAN KELULUSAN</div>
+        </div>
+
+        <div class="glass-card">
+            
+            <!-- SECTION: COUNTDOWN -->
+            <div id="section-countdown">
+                <h5 class="text-muted mb-3 fw-bold">WAKTU MUNDUR PENGUMUMAN</h5>
+                <div class="countdown-box">
+                    <div class="cd-item"><span id="cd-hari">0</span><small>Hari</small></div>
+                    <div class="cd-item"><span id="cd-jam">0</span><small>Jam</small></div>
+                    <div class="cd-item"><span id="cd-menit">0</span><small>Menit</small></div>
+                    <div class="cd-item"><span id="cd-detik">0</span><small>Detik</small></div>
+                </div>
+                <p class="text-muted small mt-3">Sistem akan otomatis terbuka saat waktu habis.</p>
+            </div>
+
+            <!-- SECTION: LOGIN -->
+            <div id="section-login">
+                <h5 class="fw-bold mb-1" style="color: #1e3a8a;">Cek Kelulusan</h5>
+                <p class="text-muted small mb-4">Silakan login menggunakan NIS dan Password</p>
+                
+                <div class="alert alert-danger d-none py-2 text-center small fw-bold" id="errorMsg"></div>
+
+                <form id="loginForm">
+                    <div class="input-group mb-3 shadow-sm">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <!-- Menggunakan inputmode="numeric" agar keyboard hp otomatis angka -->
+                        <input type="text" inputmode="numeric" class="form-control" id="nis" placeholder="Nomor Induk Siswa (NIS)" required>
+                    </div>
+                    
+                    <div class="input-group mb-4 shadow-sm">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" placeholder="Password" required>
+                        <!-- Tombol Show/Hide Password -->
+                        <button type="button" class="btn-toggle-pass" id="btnTogglePass" title="Tampilkan/Sembunyikan Password">
+                            <i class="fas fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-custom w-100" id="btnSubmit">
+                        <i class="fas fa-sign-in-alt me-2"></i> LOGIN SEKARANG
+                    </button>
+                </form>
+            </div>
+
+            <!-- SECTION: HASIL -->
+            <div id="section-result">
+                
+                <!-- Foto Siswa (Opsional) -->
+                <div id="fotoContainer" class="d-none text-center">
+                    <img src="" alt="Foto Siswa" id="fotoSiswa" class="foto-siswa">
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        <div class="info-card primary-card">
+                            <div class="info-label"><i class="fas fa-user-graduate text-primary"></i> Nama Lengkap Siswa</div>
+                            <div class="info-value" id="resNama">-</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="info-card">
+                            <div class="info-label"><i class="fas fa-id-badge text-secondary"></i> Nomor Induk (NIS)</div>
+                            <div class="info-value" id="resNis">-</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="info-card">
+                            <div class="info-label"><i class="fas fa-chalkboard text-secondary"></i> Kelas</div>
+                            <div class="info-value" id="resKelas">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-container text-center shadow-sm">
+                    <div class="info-label mb-1">Keputusan Kelulusan</div>
+                    <div id="resStatus"></div>
+                    
+                    <div id="keteranganLulus" class="keterangan-text d-none">
+                        <i class="fas fa-bullhorn text-success me-1"></i>
+                        <strong>Selamat!</strong> Anda telah dinyatakan lulus. Teruslah berprestasi dan jadilah kebanggaan SMAN 6 Garut di jenjang selanjutnya.
+                    </div>
+                    
+                    <div id="keteranganGagal" class="keterangan-text d-none">
+                        <i class="fas fa-exclamation-circle text-danger me-1"></i>
+                        <strong>Tetap Semangat!</strong> Anda belum dinyatakan lulus pada kesempatan ini. Silakan hubungi wali kelas untuk informasi lebih lanjut.
+                    </div>
+                </div>
+
+                <div id="actionContainer" class="d-none mt-4">
+                    <a href="#" id="btnDownload" target="_blank" class="btn btn-success w-100 fw-bold py-3 mb-2 shadow-sm rounded-3">
+                        <i class="fas fa-file-pdf me-2"></i> DOWNLOAD SURAT KETERANGAN LULUS (SKL)
+                    </a>
+                </div>
+
+                <button type="button" class="btn btn-logout w-100 mt-3 py-2 fw-bold" id="btnKembali">
+                    <i class="fas fa-sign-out-alt me-2"></i> KELUAR / LOGOUT
+                </button>
+            </div>
+
+        </div>
+
+        <div class="footer-text">
+            TIM IT SMAN 6 GARUT &copy; <span id="currentYear">2024</span>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap & JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update tahun footer secara otomatis
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // --- KONFIGURASI WAKTU ---
+            // Tanggal target untuk membuka sistem
+            const targetDate = new Date("MAY 5, 2025 17:00:00").getTime();
+            
+            // Elemen UI
+            const secCountdown = document.getElementById('section-countdown');
+            const secLogin = document.getElementById('section-login');
+            const secResult = document.getElementById('section-result');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            const hariEl = document.getElementById('cd-hari');
+            const jamEl = document.getElementById('cd-jam');
+            const menitEl = document.getElementById('cd-menit');
+            const detikEl = document.getElementById('cd-detik');
+
+            let countdownTimer;
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownTimer);
+                    // Waktu Habis -> Tampilkan Login, jika belum di layar hasil
+                    if(secResult.style.display !== 'block') {
+                        showSection('login');
+                    }
+                    return;
+                }
+
+                // Kalkulasi waktu
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                hariEl.textContent = days;
+                jamEl.textContent = hours;
+                menitEl.textContent = minutes;
+                detikEl.textContent = seconds;
+                
+                showSection('countdown');
+            }
+
+            function showSection(section) {
+                secCountdown.style.display = 'none';
+                secLogin.style.display = 'none';
+                secResult.style.display = 'none';
+                
+                if (section === 'countdown') {
+                    secCountdown.style.display = 'block';
+                    pageTitle.textContent = "MENUJU PENGUMUMAN KELULUSAN";
+                } else if (section === 'login') {
+                    secLogin.style.display = 'block';
+                    pageTitle.textContent = "PENGUMUMAN KELULUSAN";
+                } else if (section === 'result') {
+                    secResult.style.display = 'block';
+                    pageTitle.textContent = "HASIL KELULUSAN";
+                }
+            }
+
+            // Inisialisasi awal UI
+            const checkTime = new Date().getTime();
+            if (targetDate - checkTime > 0) {
+                updateCountdown();
+                countdownTimer = setInterval(updateCountdown, 1000);
+            } else {
+                showSection('login');
+            }
+
+            // --- FITUR SHOW/HIDE PASSWORD ---
+            const btnTogglePass = document.getElementById('btnTogglePass');
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            btnTogglePass.addEventListener('click', function() {
+                if (passInput.type === 'password') {
+                    passInput.type = 'text';
+                    eyeIcon.classList.remove('fa-eye');
+                    eyeIcon.classList.add('fa-eye-slash');
+                } else {
+                    passInput.type = 'password';
+                    eyeIcon.classList.remove('fa-eye-slash');
+                    eyeIcon.classList.add('fa-eye');
+                }
+            });
+
+            // --- LOGIKA LOGIN & API ---
+            const loginForm = document.getElementById('loginForm');
+            const btnSubmit = document.getElementById('btnSubmit');
+            const errorMsg = document.getElementById('errorMsg');
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nis = document.getElementById('nis').value.trim();
+                const pass = document.getElementById('password').value.trim();
+                
+                if (!nis || !pass) return;
+
+                // State Loading
+                const originalBtnText = btnSubmit.innerHTML;
+                btnSubmit.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>LOADING...';
+                btnSubmit.disabled = true;
+                errorMsg.classList.add('d-none');
+                errorMsg.classList.remove('alert-success', 'alert-danger');
+
+                if (typeof google !== 'undefined' && google.script) {
+                    google.script.run
+                        .withSuccessHandler(function(response) {
+                            if (response.sukses) {
+                                btnSubmit.innerHTML = '<i class="fas fa-check me-2"></i>BERHASIL';
+                                tampilkanSukses("Login berhasil! Memuat data...");
+                                setTimeout(() => {
+                                    btnSubmit.innerHTML = originalBtnText;
+                                    btnSubmit.disabled = false;
+                                    tampilkanHasil(nis, response.dataSiswa);
+                                }, 1200);
+                            } else {
+                                btnSubmit.innerHTML = originalBtnText;
+                                btnSubmit.disabled = false;
+                                tampilkanError(response.pesan);
+                            }
+                        })
+                        .withFailureHandler(function(error) {
+                            btnSubmit.innerHTML = originalBtnText;
+                            btnSubmit.disabled = false;
+                            tampilkanError("Gagal terhubung ke server.");
+                        })
+                        .prosesLogin(nis, pass);
+                } else {
+                    // MOCK UNTUK TESTING HTML LOKAL JIKA MENGGUNAKAN "demo"
+                    if (nis === "demo" && pass === "demo") {
+                        setTimeout(() => {
+                            btnSubmit.innerHTML = '<i class="fas fa-check me-2"></i>BERHASIL';
+                            tampilkanSukses("Login berhasil! Memuat data...");
+                            setTimeout(() => {
+                                btnSubmit.innerHTML = originalBtnText;
+                                btnSubmit.disabled = false;
+                                tampilkanHasil(nis, {
+                                    nama: "Ahmad Rifai Syahputra (Data Demo)",
+                                    kelas: "XII MIPA 4",
+                                    statusLulus: "LULUS",
+                                    linkFoto: "",
+                                    linkSKL: "https://example.com/skl.pdf"
+                                });
+                            }, 1200);
+                        }, 500);
+                        return; // Bypass fetch
+                    }
+
+                    // JIKA DI LUAR GAS (LIVE WEB/HOSTING LAIN), GUNAKAN FETCH KE API URL
+                    const apiUrl = 'https://script.google.com/macros/s/AKfycbyLMMkwrhTtvQy_TelOiLPbzYPMzRdAVnX3_TJKMpJNQNqaI3kexgDM58R4eqeeny5C/exec';
+                    
+                    fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8',
+                        },
+                        body: JSON.stringify({ nis: nis, pass: pass })
+                    })
+                        .then(res => res.json())
+                        .then(response => {
+                            if (response.sukses) {
+                                btnSubmit.innerHTML = '<i class="fas fa-check me-2"></i>BERHASIL';
+                                tampilkanSukses("Login berhasil! Memuat data...");
+                                setTimeout(() => {
+                                    btnSubmit.innerHTML = originalBtnText;
+                                    btnSubmit.disabled = false;
+                                    tampilkanHasil(nis, response.dataSiswa);
+                                }, 1200);
+                            } else {
+                                btnSubmit.innerHTML = originalBtnText;
+                                btnSubmit.disabled = false;
+                                tampilkanError(response.pesan || "NIS atau Password salah.");
+                            }
+                        })
+                        .catch(err => {
+                            btnSubmit.innerHTML = originalBtnText;
+                            btnSubmit.disabled = false;
+                            tampilkanError("Gagal mengambil data. Coba gunakan NIS: demo dan Password: demo untuk uji coba.");
+                            console.error(err);
+                        });
+                }
+            });
+
+            // Menyembunyikan pesan saat mengetik ulang
+            document.getElementById('nis').addEventListener('input', () => errorMsg.classList.add('d-none'));
+            document.getElementById('password').addEventListener('input', () => errorMsg.classList.add('d-none'));
+
+            function tampilkanSukses(pesan) {
+                errorMsg.textContent = pesan;
+                errorMsg.classList.remove('d-none', 'alert-danger');
+                errorMsg.classList.add('alert-success');
+            }
+
+            function tampilkanHasil(nis, data) {
+                showSection('result');
+                
+                // Isi Biodata
+                document.getElementById('resNama').textContent = data.nama || "-";
+                document.getElementById('resNis').textContent = nis;
+                document.getElementById('resKelas').textContent = data.kelas || "-";
+                
+                // Foto
+                const fotoContainer = document.getElementById('fotoContainer');
+                if (data.linkFoto && data.linkFoto.trim() !== "") {
+                    document.getElementById('fotoSiswa').src = data.linkFoto;
+                    fotoContainer.classList.remove('d-none');
+                } else {
+                    fotoContainer.classList.add('d-none');
+                }
+                
+                // Status Lulus
+                const isLulus = data.statusLulus && data.statusLulus.toString().toUpperCase().includes("LULUS") && !data.statusLulus.toString().toUpperCase().includes("BELUM");
+                const resStatus = document.getElementById('resStatus');
+                const actionContainer = document.getElementById('actionContainer');
+                const btnDownload = document.getElementById('btnDownload');
+                
+                const ketLulus = document.getElementById('keteranganLulus');
+                const ketGagal = document.getElementById('keteranganGagal');
+                
+                ketLulus.classList.add('d-none');
+                ketGagal.classList.add('d-none');
+                
+                if (isLulus) {
+                    resStatus.innerHTML = '<span class="status-badge status-lulus">L U L U S</span>';
+                    ketLulus.classList.remove('d-none');
+                    if (data.linkSKL && data.linkSKL.trim() !== "") {
+                        btnDownload.href = data.linkSKL;
+                        actionContainer.classList.remove('d-none');
+                    } else {
+                        actionContainer.classList.add('d-none');
+                    }
+                } else {
+                    const failText = data.statusLulus || "TIDAK LULUS";
+                    resStatus.innerHTML = `<span class="status-badge status-belum">${failText}</span>`;
+                    ketGagal.classList.remove('d-none');
+                    actionContainer.classList.add('d-none');
+                }
+            }
+
+            function tampilkanError(pesan) {
+                errorMsg.textContent = pesan;
+                errorMsg.classList.remove('d-none', 'alert-success');
+                errorMsg.classList.add('alert-danger');
+            }
+
+            // Tombol Logout/Kembali
+            document.getElementById('btnKembali').addEventListener('click', function() {
+                // Reset form
+                loginForm.reset();
+                errorMsg.classList.add('d-none');
+                errorMsg.classList.remove('alert-success', 'alert-danger');
+                
+                // Cek waktu saat logout
+                const now = new Date().getTime();
+                if (targetDate - now > 0) {
+                    showSection('countdown');
+                } else {
+                    showSection('login');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
